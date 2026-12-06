@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Leek bake with mashed potatoes | Eigenwijers</title><meta name="description" content="Minced beef, bacon, mushrooms and plenty of leeks under mash with a crisp crust."><style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #263238;
+      background: #ffffff;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #17324d;
+      color: white;
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .logo a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .accent {
+      color: #16866f;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 25px;
+      font-size: 15px;
+    }
+
+    nav a:hover {
+      color: #7dd3c2;
+    }
+
+    .hero {
+      padding: 100px 8%;
+      background: #f3f5f6;
+    }
+
+    .hero-content {
+      max-width: 900px;
+    }
+
+    .hero h1 {
+      margin: 0 0 15px;
+      font-size: clamp(42px, 6vw, 68px);
+      line-height: 1.05;
+      color: #17324d;
+    }
+
+    .hero h2 {
+      font-size: 25px;
+      font-weight: normal;
+      margin: 0 0 30px;
+      color: #52606a;
+    }
+
+    .hero p {
+      max-width: 760px;
+      font-size: 19px;
+    }
+
+    .section {
+      padding: 80px 8%;
+      max-width: 1250px;
+      margin: auto;
+    }
+
+    .section h2 {
+      color: #17324d;
+      font-size: 36px;
+      margin-bottom: 5px;
+    }
+
+    .section h3 {
+      color: #16866f;
+      font-size: 22px;
+      font-weight: normal;
+      margin-top: 0;
+    }
+
+    .intro {
+      max-width: 780px;
+      font-size: 18px;
+      margin-bottom: 45px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 40px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+      border-radius: 3px;
+    }
+
+    .gallery img:first-child {
+      grid-column: span 2;
+    }
+
+    .bbq {
+      background: #f3f5f6;
+    }
+
+    .bbq-inner {
+      max-width: 1250px;
+      margin: auto;
+    }
+
+    .recipes {
+      background: #17324d;
+      color: white;
+      padding: 80px 8%;
+    }
+
+    .recipes-inner {
+      max-width: 1050px;
+      margin: auto;
+    }
+
+    .recipes h2 {
+      font-size: 36px;
+      margin: 0 0 5px;
+    }
+
+    .recipes h3 {
+      color: #7dd3c2;
+      font-size: 22px;
+      font-weight: normal;
+      margin-top: 0;
+    }
+
+    .recipes p {
+      max-width: 780px;
+      font-size: 18px;
+    }
+
+    .coming-soon {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 11px 18px;
+      border: 1px solid #7dd3c2;
+      color: #7dd3c2;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 3px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #ffffff;
+      color: #65727a;
+      font-size: 14px;
+    }
+
+    @media (max-width: 750px) {
+      nav {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 65px;
+        padding-bottom: 65px;
+      }
+
+      .section,
+      .recipes {
+        padding-top: 60px;
+        padding-bottom: 60px;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery img,
+      .gallery img:first-child {
+        grid-column: auto;
+        height: auto;
+      }
+    }
+
+    /* Houd de navigatie bereikbaar tijdens het scrollen. */
+    html { scroll-padding-top: calc(var(--header-height, 100px) + 16px); }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      gap: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+    header nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+    }
+    header nav a {
+      margin-left: 0;
+      padding: 6px 0;
+      white-space: nowrap;
+    }
+    header nav a:focus-visible {
+      outline: 2px solid #7dd3c2;
+      outline-offset: 4px;
+    }
+    @media (max-width: 1000px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 12px 8%;
+      }
+      header nav {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 18px;
+      }
+      header nav a { flex-shrink: 0; }
+    }
+  
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:200;background:white;padding:12px}
+main{max-width:1140px;margin:auto;padding:48px 6% 72px}h1{font-size:clamp(30px,5vw,52px);line-height:1.15;color:#17324d;margin:16px 0 20px}h2{color:#17324d;font-size:26px;margin-top:36px}h3{color:#17324d}a{color:#14755f}a:focus-visible,button:focus-visible{outline:3px solid #16866f;outline-offset:4px}.crumb{font-size:15px}.meta{color:#52606a}.intro-recipe{font-size:18px;max-width:780px}.recipe-photo{width:100%;max-height:540px;object-fit:cover;border-radius:4px;margin:20px 0}.recipe-body{max-width:780px}.recipe-body li{padding-left:5px;margin-bottom:12px}.recipe-body ul{padding-left:24px}.recipe-body ol{padding-left:26px}.recipe-body h2{scroll-margin-top:130px}.actions{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:24px 0}.print{font:inherit;padding:10px 18px;border:1px solid #16866f;border-radius:3px;background:#16866f;color:white;cursor:pointer}.recipe-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:32px}.recipe-card{border:1px solid #dce2e5;border-radius:4px;overflow:hidden;background:white;display:flex;flex-direction:column}.recipe-card img{width:100%;height:230px;object-fit:cover}.recipe-card .content{padding:22px;flex:1}.recipe-card h2{font-size:23px;margin:8px 0 12px}.recipe-card h2 a{text-decoration:none;color:#17324d}.recipe-card h2 a:hover{text-decoration:underline}.category{color:#14755f;font-size:14px}.recipe-card p{margin:0 0 18px}.recipe-card .read{display:inline-block;margin-top:auto}.plain-card{border-top:4px solid #16866f}.cartouche{max-width:650px;width:100%;height:auto;margin-top:20px}.sources{font-size:14px;color:#52606a;overflow-wrap:anywhere}.recipe-links{display:flex;flex-wrap:wrap;gap:12px 20px;padding:16px 0;border-top:1px solid #dce2e5;border-bottom:1px solid #dce2e5}.recipe-links a{font-size:15px}@media(max-width:900px){.recipe-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.recipe-grid{grid-template-columns:1fr}main{padding:32px 6% 48px}.recipe-photo{max-height:400px}}@media print{header,footer,.actions,.crumb,.recipe-links,.back-link,.skip{display:none!important}main{padding:0;max-width:none}.recipe-body{max-width:none}body{font-size:11pt}h1{font-size:24pt}.recipe-photo{max-height:200px;width:auto;max-width:100%}h2,h3{break-after:avoid}li{break-inside:avoid}.cartouche{max-height:600px;max-width:100%;width:auto}a{color:inherit}}
+</style><link rel="stylesheet" href="/navigation.css"><link rel="stylesheet" href="/languages.css">
+<link rel="canonical" href="https://eigenwijers.nl/en/recipes/leek-bake.html">
+<link rel="alternate" hreflang="nl" href="https://eigenwijers.nl/recepten/preischotel.html">
+<link rel="alternate" hreflang="en" href="https://eigenwijers.nl/en/recipes/leek-bake.html">
+</head><body><a class="skip" href="#inhoud">Skip to content</a><header><div class="logo"><a href="/en/">EIGEN<span class="accent">WIJERS</span></a></div><nav aria-label="Main navigation"><a href="/en/">Home</a><a href="/en/about.html">About me</a><a href="/en/my-work.html">My work</a><a href="/en/recipes.html" aria-current="page">Recipes</a><a href="/en/contact.html">Contact</a></nav><div class="language-switch" role="group" aria-label="Language"><a href="/recepten/preischotel.html" hreflang="nl" lang="nl" aria-label="Nederlands">NL</a><span aria-current="true" lang="en" aria-label="English">EN</span></div></header><main id="inhoud"><p class="crumb"><a href="/en/recipes.html">Recipes</a> / Main course</p><article><h1>Leek bake with mashed potatoes</h1><p class="meta">Serves four · Quantities are approximate</p><div class="actions"><a href="#ingredienten">Jump to ingredients</a><button class="print" type="button">Print this recipe</button></div><div class="recipe-body"><h2>From leek tart to a hearty bake</h2><p>This started as a leek tart with puff pastry. With three hungry children at the table, we needed something more substantial, so we swapped the pastry for mashed potatoes. The result is a generous bake with mince, mushrooms, bacon and lots of leeks, topped with plenty of mash and a crisp crust. It’s a fair bit of work for one dinner, so I always make enough for two dishes, one to freeze and one to eat that evening.</p><p>There are lots of ideas about getting that crisp breadcrumb crust. Some people dot the breadcrumbs with butter before baking. I do it differently: the best crust comes from brushing the mash with beaten egg!</p><p>My dad was a baker. He taught me to brush sausage rolls with egg twice, waiting at least ten minutes so the first coat can dry a little. I do the same here: two generous coats of egg, then a thin, even layer of breadcrumbs. That’s how I get the crust I like. Thanks, Dad.</p><h2 id="ingredienten">Ingredients for four</h2><p>The amounts are approximate. This makes a generous bake; I adjust the amount of mash to suit the dish.</p><h3>For the leek filling</h3><ul><li>500 g minced beef</li><li>500 g white or chestnut mushrooms</li><li>250 g smoked bacon lardons</li><li>1.5 to 2 kg leeks</li><li>Oregano</li><li>200 g grated mature or extra-mature Gouda</li><li>1 egg beaten with a little salt</li><li>Breadcrumbs</li></ul><h3>For the mash</h3><ul><li>2 kg potatoes</li><li>A knob of butter</li><li>A splash of milk</li><li>Pepper, salt and nutmeg, to taste</li></ul><h2>Equipment</h2><p>A large oven dish, a roomy frying pan, a saucepan for the potatoes, a colander, a potato masher and a pastry brush.</p><h2>Making the leek bake</h2><h3>The leek filling</h3><ol><li>Preheat the oven to 200 °C. Brown the minced beef, breaking it up as it cooks. Take it out of the pan and spread it across the bottom of the oven dish.</li><li>Fry the bacon lardons in the same pan until crisp and brown. Spread them over the base of the dish, leaving the fat in the pan.</li><li>Fry the mushrooms in the bacon fat until they shrink and release their liquid. Spread them over the mince and bacon.</li><li>Trim the leeks and cut into thick rings, 1 to 1.5 cm wide. Wash thoroughly twice. Sauté or braise the leeks until they release their liquid and are well on the way to being tender. They don’t have to be completely soft.</li><li>Drain the leeks well in a colander and press out any excess liquid. This matters: too much liquid will make the finished bake soggy.</li><li>Spread the drained leeks over the other layers and press down firmly. I make it a generous layer. It’s a leek bake, after all.</li><li>Sprinkle oregano over the leeks and add a generous handful of grated mature or extra-mature Gouda.</li></ol><h3>The mashed potatoes</h3><ol><li>Peel the potatoes and cut into even chunks. Don’t cut them too small or they’ll take up too much water and make the mash wet. Boil until tender, then drain.</li><li>Mash with butter, milk, pepper, salt and nutmeg until creamy. Season well: mash can taste a little bland after baking.</li><li>Spread the mash over the dish and smooth the top so it covers the leeks completely.</li><li>Beat the egg with a little salt. Brush it over the mash, wait at least 10 minutes and brush on a second coat. Sprinkle a thin layer of breadcrumbs over the top.</li><li>Bake for about 45 to 60 minutes at 200 °C, until golden and crisp on top and piping hot throughout.</li></ol></div></article><p class="back-link"><a href="/en/recipes.html">← Back to all recipes</a></p></main><footer>© 2026 Marcel Wijers · eigenwijers.nl</footer><script>const siteHeader=document.querySelector('header');const updateHeaderHeight=()=>document.documentElement.style.setProperty('--header-height',siteHeader.offsetHeight+'px');updateHeaderHeight();window.addEventListener('resize',updateHeaderHeight);if('ResizeObserver' in window)new ResizeObserver(updateHeaderHeight).observe(siteHeader);document.querySelector('.print')?.addEventListener('click',()=>window.print());</script><!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0fd0e8e187114d5eb1a1b3217d22b25e"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

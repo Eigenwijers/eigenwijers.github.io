@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About me | Marcel Wijers</title>
+  <meta name="description" content="A Saturday with Marcel Wijers, from walking Jip to shopping at Woenselse Markt and cooking together.">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #263238;
+      background: #ffffff;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #17324d;
+      color: white;
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 25px;
+      font-size: 15px;
+    }
+
+    nav a:hover {
+      color: #7dd3c2;
+    }
+
+    .hero {
+      padding: 110px 8%;
+      background: #f3f5f6;
+    }
+
+    .hero-content {
+      max-width: 850px;
+    }
+
+    .hero h1 {
+      margin: 0 0 15px;
+      font-size: clamp(42px, 6vw, 72px);
+      line-height: 1.05;
+      color: #17324d;
+    }
+
+    .hero h2 {
+      font-size: 25px;
+      font-weight: normal;
+      margin: 0 0 30px;
+      color: #52606a;
+    }
+
+    .hero p {
+      max-width: 720px;
+      font-size: 19px;
+    }
+
+    .accent {
+      color: #16866f;
+    }
+
+    .section {
+      padding: 75px 8%;
+      max-width: 1250px;
+      margin: auto;
+    }
+
+    .section h2 {
+      color: #17324d;
+      font-size: 32px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .card {
+      border-top: 4px solid #16866f;
+      padding: 25px 5px;
+    }
+
+    .card h3 {
+      color: #17324d;
+      font-size: 21px;
+    }
+
+    .eigenwijze {
+      background: #17324d;
+      color: white;
+      padding: 75px 8%;
+    }
+
+    .eigenwijze div {
+      max-width: 1050px;
+      margin: auto;
+    }
+
+    .eigenwijze h2 {
+      font-size: 32px;
+      margin-top: 0;
+    }
+
+    .quote {
+      font-size: 25px;
+      line-height: 1.5;
+      max-width: 850px;
+    }
+
+    .buitenwerk {
+      padding: 80px 8%;
+      text-align: center;
+      background: #f3f5f6;
+    }
+
+    .buitenwerk-content {
+      max-width: 760px;
+      margin: auto;
+    }
+
+    .buitenwerk h2 {
+      color: #17324d;
+      font-size: 32px;
+      margin-top: 0;
+    }
+
+    .buitenwerk p {
+      font-size: 18px;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 14px 24px;
+      background: #16866f;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 3px;
+      transition: 0.2s ease;
+    }
+
+    .button:hover {
+      opacity: 0.85;
+    }
+
+    .contact {
+      text-align: center;
+      padding: 70px 8%;
+    }
+
+    .contact a {
+      color: #16866f;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #f3f5f6;
+      color: #65727a;
+      font-size: 14px;
+    }
+
+    @media (max-width: 750px) {
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 70px;
+        padding-bottom: 70px;
+      }
+
+      .buitenwerk {
+        padding-top: 60px;
+        padding-bottom: 60px;
+      }
+    }
+
+    /* Houd de navigatie bereikbaar tijdens het scrollen. */
+    html { scroll-padding-top: calc(var(--header-height, 100px) + 16px); }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      gap: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+    header nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+    }
+    header nav a {
+      margin-left: 0;
+      padding: 6px 0;
+      white-space: nowrap;
+    }
+    header nav a:focus-visible {
+      outline: 2px solid #7dd3c2;
+      outline-offset: 4px;
+    }
+    @media (max-width: 1000px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 12px 8%;
+      }
+      header nav {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 18px;
+      }
+      header nav a { flex-shrink: 0; }
+    }
+
+    .personal-hero { display: grid; grid-template-columns: 1.5fr 1fr; gap: 50px; align-items: center; }
+    .personal-hero img { width: 100%; max-width: 330px; max-height: 460px; object-fit: cover; border-radius: 6px; }
+    .personal-intro { max-width: 760px; font-size: 19px; }
+    .personal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+    figure { margin: 0; }
+    .personal-grid img { width: 100%; height: auto; border-radius: 6px; display: block; }
+    .personal-grid .portrait img { max-height: 420px; object-fit: contain; background: #f3f5f6; }
+    figcaption { color: #52606a; font-size: 15px; margin-top: 10px; }
+    .personal-band { background: #f3f5f6; }
+    .family { border-left: 4px solid #16866f; padding-left: 24px; }
+    @media (max-width: 750px) {
+      .personal-hero, .personal-grid { grid-template-columns: 1fr; gap: 24px; }
+      .personal-hero img { max-width: 280px; }
+    }
+  </style>
+<link rel="stylesheet" href="/navigation.css"><link rel="stylesheet" href="/languages.css">
+<link rel="canonical" href="https://eigenwijers.nl/en/about.html">
+<link rel="alternate" hreflang="nl" href="https://eigenwijers.nl/over-mij.html">
+<link rel="alternate" hreflang="en" href="https://eigenwijers.nl/en/about.html">
+</head>
+
+<body>
+<header><div class="logo"><a href="/en/">EIGEN<span class="accent">WIJERS</span></a></div><nav aria-label="Main navigation"><a href="/en/">Home</a><a href="/en/about.html" aria-current="page">About me</a><a href="/en/my-work.html">My work</a><a href="/en/recipes.html">Recipes</a><a href="/en/contact.html">Contact</a></nav><div class="language-switch" role="group" aria-label="Language"><a href="/over-mij.html" hreflang="nl" lang="nl" aria-label="Nederlands">NL</a><span aria-current="true" lang="en" aria-label="English">EN</span></div></header>
+<section class="hero">
+  <div class="personal-hero">
+    <div class="hero-content">
+      <h1>Hi, I’m <span class="accent">Marcel.</span></h1>
+      <p>On Saturdays I like to start with a good long walk with Jip, our Old English Sheepdog. Then I have breakfast with YouTube on. Sometimes I watch a pitmaster or Cees Holtkamp baking something. Other times I just want to catch up with what’s going on in the world.</p>
+    </div>
+    <figure><img src="/Images/prive/marcel-50.jpg" alt="Marcel in a cap and blue jacket" width="1050" height="1400"></figure>
+  </div>
+</section>
+<section class="section" aria-labelledby="zaterdag">
+  <h2 id="zaterdag">Saturday at Woenselse Markt</h2>
+  <div class="personal-intro">
+    <p>Then we head to Woenselse Markt. We’ve been going for years and now know several of the stallholders, from the greengrocer to the stroopwafel man. His name is Marcel too. A while ago he had some keyrings with ‘MARCEL’ on them. Every customer with that name got one, including me. How nice is that?</p>
+    <p>In the afternoon I often take Jip out again or get started on dinner. Sometimes the market decides what we do. If we come home with a crate of apples, we make apple sauce together. If it’s tomatoes, we make passata.</p>
+    <p>I like a laugh, and if I can help someone, I’m happy to. You can always call me to the table for good food, though chances are I’m already in the kitchen.</p>
+  </div>
+</section>
+<section class="section">
+  <h2>At home</h2>
+  <div class="personal-intro family">
+    <p>I live with Anna-Sophie and I’m a father of three. I love that my children now make recipes from this site themselves. Two of their grandma’s soups are on here now, too.</p>
+  </div>
+</section>
+<div class="personal-band">
+<section class="section">
+  <h2>Out with Jip</h2>
+  <div class="personal-intro"><p>We live in Meerhoven, in Eindhoven. I like walking through Park Meerland with Jip, our Old English Sheepdog. On a longer walk I often put on an audiobook, preferably a good thriller.</p></div>
+  <div class="personal-grid">
+    <figure class="portrait"><img src="/Images/prive/huis.jpg" alt="Marcel’s home" loading="lazy"><figcaption>My home.</figcaption></figure>
+    <figure><img src="/Images/prive/omgeving-1.jpg" alt="A footpath through the green neighbourhood" loading="lazy"><figcaption>Green space close to home.</figcaption></figure>
+    <figure><img src="/Images/prive/jip.jpg" alt="Jip the Old English Sheepdog out on the patio" loading="lazy"><figcaption>Jip, our Old English Sheepdog.</figcaption></figure>
+    <figure><img src="/Images/prive/omgeving-4.jpg" alt="A colourful sky over the neighbourhood" loading="lazy"><figcaption>Evening sky over Meerhoven.</figcaption></figure>
+    <figure class="portrait"><img src="/Images/prive/koffie.jpg" alt="A glass of coffee with milk and a layer of foam" loading="lazy"><figcaption>Time for coffee.</figcaption></figure>
+  </div>
+</section>
+</div>
+<section class="section">
+  <h2>Two photos from years ago</h2>
+  <div class="personal-grid">
+    <figure class="portrait"><img src="/Images/prive/marcel-5.jpg" alt="Marcel as a child, with a hat and a soft toy" loading="lazy"><figcaption>Marcel, aged 5.</figcaption></figure>
+    <figure class="portrait"><img src="/Images/prive/marcel-18.jpg" alt="Marcel at a table at the age of eighteen" loading="lazy"><figcaption>Marcel, aged 18.</figcaption></figure>
+  </div>
+</section>
+<div class="personal-band">
+<section class="section">
+  <h2>My father and my tattoo</h2>
+  <div class="personal-grid">
+    <figure class="portrait"><img src="/Images/prive/tattoo.jpg" alt="One of Marcel’s tattoos being inked" loading="lazy"><figcaption>My father is still behind me.</figcaption>
+      <p>This tattoo brings two zodiac signs together. The large ring is Taurus, my father’s sign. In front of it is Aries, mine.</p>
+      <p>That way, my father is still behind me, keeping an eye on things with me.</p></figure>
+  </div>
+</section>
+</div>
+<section class="section" id="eigen-wijze" aria-labelledby="eigen-wijze-titel">
+  <h2 id="eigen-wijze-titel">In my own way</h2>
+  <div class="personal-intro">
+<p>My surname is Wijers, and I like to do things my own way, or op mijn eigen wijze in Dutch. Those two ideas come together in EigenWijers. I like to know how things work. Why do we do it this way? Could it be done differently? I ask questions, try things and keep adjusting until they feel right to me.</p>
+<p>You can see that in my kitchen, too. A recipe is often just a starting point for me. As you cook, you find out what you like and what you’d do differently. That’s how a puff pastry leek tart became a hearty <a href="/en/recipes/leek-bake.html">leek bake topped with mashed potatoes</a>. With three hungry children at the table, there had to be enough to go round.</p>
+<p>My father was a good cook and enjoyed it. He was a baker, too. I got my love of making things from scratch from him, along with a few tricks I still use. Some recipes and know-how have been lost along the way, which is exactly why I want to write down what I’ve learnt and pass it on.</p>
+<p>I like to be straightforward with people. I say what I think, and I’m interested in how others see things. Mutual respect matters to me: listen, keep your word and appreciate what people do for you. And when someone does a good job, give them the credit.</p>
+<p>If things don’t go the way they should, you make do with the way they go.</p>
+<p>In my own way.</p>
+  </div>
+</section>
+<section class="contact"><h2>I’d love to hear from you</h2><p>Have you made something from the site? I’d love to know how it turned out. <a href="/en/contact.html">Send me a message.</a></p></section>
+<footer>© 2026 Marcel Wijers · eigenwijers.nl</footer>
+<script>
+  // Gebruik de werkelijke menuhoogte voor links naar secties.
+  const siteHeader = document.querySelector('header');
+  const updateHeaderHeight = () => {
+    document.documentElement.style.setProperty('--header-height', siteHeader.offsetHeight + 'px');
+  };
+  updateHeaderHeight();
+  window.addEventListener('resize', updateHeaderHeight);
+  if ('ResizeObserver' in window) new ResizeObserver(updateHeaderHeight).observe(siteHeader);
+</script>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0fd0e8e187114d5eb1a1b3217d22b25e"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

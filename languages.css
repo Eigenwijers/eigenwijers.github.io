@@ -7,3 +7,5 @@ header:has(.language-switch) nav{grid-area:menu;min-width:0;justify-self:end}
 .language-switch [aria-current],.language-switch a:hover{color:#14211d;background:#a9e8d2}
 .language-switch a:focus-visible{outline:2px solid #d9f99d;outline-offset:3px}
 @media(max-width:850px){header:has(.language-switch){grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand language" "menu menu";row-gap:5px}header:has(.language-switch) nav{justify-self:stretch;width:100%;flex-wrap:nowrap;overflow-x:auto}}
+
+html[lang=en] .home-portrait::before{content:"Personal · practical · independent"}
