@@ -1,0 +1,341 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Recipes | Eigenwijers</title><meta name="description" content="Recipes from Marcel Wijers and his family, with tips from his own kitchen."><style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #263238;
+      background: #ffffff;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #17324d;
+      color: white;
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .logo a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .accent {
+      color: #16866f;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 25px;
+      font-size: 15px;
+    }
+
+    nav a:hover {
+      color: #7dd3c2;
+    }
+
+    .hero {
+      padding: 100px 8%;
+      background: #f3f5f6;
+    }
+
+    .hero-content {
+      max-width: 900px;
+    }
+
+    .hero h1 {
+      margin: 0 0 15px;
+      font-size: clamp(42px, 6vw, 68px);
+      line-height: 1.05;
+      color: #17324d;
+    }
+
+    .hero h2 {
+      font-size: 25px;
+      font-weight: normal;
+      margin: 0 0 30px;
+      color: #52606a;
+    }
+
+    .hero p {
+      max-width: 760px;
+      font-size: 19px;
+    }
+
+    .section {
+      padding: 80px 8%;
+      max-width: 1250px;
+      margin: auto;
+    }
+
+    .section h2 {
+      color: #17324d;
+      font-size: 36px;
+      margin-bottom: 5px;
+    }
+
+    .section h3 {
+      color: #16866f;
+      font-size: 22px;
+      font-weight: normal;
+      margin-top: 0;
+    }
+
+    .intro {
+      max-width: 780px;
+      font-size: 18px;
+      margin-bottom: 45px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 40px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+      border-radius: 3px;
+    }
+
+    .gallery img:first-child {
+      grid-column: span 2;
+    }
+
+    .bbq {
+      background: #f3f5f6;
+    }
+
+    .bbq-inner {
+      max-width: 1250px;
+      margin: auto;
+    }
+
+    .recipes {
+      background: #17324d;
+      color: white;
+      padding: 80px 8%;
+    }
+
+    .recipes-inner {
+      max-width: 1050px;
+      margin: auto;
+    }
+
+    .recipes h2 {
+      font-size: 36px;
+      margin: 0 0 5px;
+    }
+
+    .recipes h3 {
+      color: #7dd3c2;
+      font-size: 22px;
+      font-weight: normal;
+      margin-top: 0;
+    }
+
+    .recipes p {
+      max-width: 780px;
+      font-size: 18px;
+    }
+
+    .coming-soon {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 11px 18px;
+      border: 1px solid #7dd3c2;
+      color: #7dd3c2;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 3px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #ffffff;
+      color: #65727a;
+      font-size: 14px;
+    }
+
+    @media (max-width: 750px) {
+      nav {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 65px;
+        padding-bottom: 65px;
+      }
+
+      .section,
+      .recipes {
+        padding-top: 60px;
+        padding-bottom: 60px;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery img,
+      .gallery img:first-child {
+        grid-column: auto;
+        height: auto;
+      }
+    }
+
+    /* Houd de navigatie bereikbaar tijdens het scrollen. */
+    html { scroll-padding-top: calc(var(--header-height, 100px) + 16px); }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      gap: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+    header nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+    }
+    header nav a {
+      margin-left: 0;
+      padding: 6px 0;
+      white-space: nowrap;
+    }
+    header nav a:focus-visible {
+      outline: 2px solid #7dd3c2;
+      outline-offset: 4px;
+    }
+    @media (max-width: 1000px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 12px 8%;
+      }
+      header nav {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 18px;
+      }
+      header nav a { flex-shrink: 0; }
+    }
+  
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:200;background:white;padding:12px}
+main{max-width:1140px;margin:auto;padding:48px 6% 72px}h1{font-size:clamp(30px,5vw,52px);line-height:1.15;color:#17324d;margin:16px 0 20px}h2{color:#17324d;font-size:26px;margin-top:36px}h3{color:#17324d}a{color:#14755f}a:focus-visible,button:focus-visible{outline:3px solid #16866f;outline-offset:4px}.crumb{font-size:15px}.meta{color:#52606a}.intro-recipe{font-size:18px;max-width:780px}.recipe-photo{width:100%;max-height:540px;object-fit:cover;border-radius:4px;margin:20px 0}.recipe-body{max-width:780px}.recipe-body li{padding-left:5px;margin-bottom:12px}.recipe-body ul{padding-left:24px}.recipe-body ol{padding-left:26px}.recipe-body h2{scroll-margin-top:130px}.actions{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:24px 0}.print{font:inherit;padding:10px 18px;border:1px solid #16866f;border-radius:3px;background:#16866f;color:white;cursor:pointer}.recipe-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:32px}.recipe-card{border:1px solid #dce2e5;border-radius:4px;overflow:hidden;background:white;display:flex;flex-direction:column}.recipe-card img{width:100%;height:230px;object-fit:cover}.recipe-card .content{padding:22px;flex:1}.recipe-card h2{font-size:23px;margin:8px 0 12px}.recipe-card h2 a{text-decoration:none;color:#17324d}.recipe-card h2 a:hover{text-decoration:underline}.category{color:#14755f;font-size:14px}.recipe-card p{margin:0 0 18px}.recipe-card .read{display:inline-block;margin-top:auto}.plain-card{border-top:4px solid #16866f}.cartouche{max-width:650px;width:100%;height:auto;margin-top:20px}.sources{font-size:14px;color:#52606a;overflow-wrap:anywhere}.recipe-links{display:flex;flex-wrap:wrap;gap:12px 20px;padding:16px 0;border-top:1px solid #dce2e5;border-bottom:1px solid #dce2e5}.recipe-links a{font-size:15px}@media(max-width:900px){.recipe-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.recipe-grid{grid-template-columns:1fr}main{padding:32px 6% 48px}.recipe-photo{max-height:400px}}@media print{header,footer,.actions,.crumb,.recipe-links,.back-link,.skip{display:none!important}main{padding:0;max-width:none}.recipe-body{max-width:none}body{font-size:11pt}h1{font-size:24pt}.recipe-photo{max-height:200px;width:auto;max-width:100%}h2,h3{break-after:avoid}li{break-inside:avoid}.cartouche{max-height:600px;max-width:100%;width:auto}a{color:inherit}}
+
+.recipe-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 24px;
+}
+.recipe-filter label { font-weight: bold; }
+.recipe-filter select {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #65727a;
+  border-radius: 4px;
+  background: white;
+  color: #17324d;
+  font: inherit;
+}
+.recipe-filter select:focus-visible {
+  outline: 3px solid #16866f;
+  outline-offset: 3px;
+}
+.recipe-filter p {
+  margin: 0;
+  color: #52606a;
+}
+.recipe-filter[hidden], .recipe-card[hidden] { display: none; }
+@media print { .recipe-filter { display: none; } }
+</style><link rel="stylesheet" href="/navigation.css"><link rel="stylesheet" href="/languages.css">
+<link rel="canonical" href="https://eigenwijers.nl/en/recipes.html">
+<link rel="alternate" hreflang="nl" href="https://eigenwijers.nl/recepten.html">
+<link rel="alternate" hreflang="en" href="https://eigenwijers.nl/en/recipes.html">
+</head><body><a class="skip" href="#inhoud">Skip to content</a><header><div class="logo"><a href="/en/">EIGEN<span class="accent">WIJERS</span></a></div><nav aria-label="Main navigation"><a href="/en/">Home</a><a href="/over-mij.html" hreflang="nl">About me (NL)</a><a href="/mijn-werk.html" hreflang="nl">My work (NL)</a><a href="/en/recipes.html" aria-current="page">Recipes</a><a href="/contact.html" hreflang="nl">Contact (NL)</a></nav><div class="language-switch" role="group" aria-label="Language"><a href="/recepten.html" hreflang="nl" lang="nl" aria-label="Nederlands">NL</a><span aria-current="true" lang="en" aria-label="English">EN</span></div></header><main id="inhoud"><h1>Recipes worth keeping</h1><p class="intro-recipe">My recipes, along with the little things I’ve learnt in the kitchen. For me, my children and anyone who enjoys making them.</p>
+<p>Gado-gado is available in English. Links marked <strong>(NL)</strong> open the original Dutch recipes.</p>
+<p><a href="/buiten-het-werk.html" hreflang="nl">See my baking and barbecue photos (NL)</a></p>
+<div class="recipe-filter" hidden>
+  <label for="recipe-category">Category</label>
+  <select id="recipe-category" aria-controls="recipe-grid">
+    <option value="">All recipes</option>
+  </select>
+  <p role="status"></p>
+</div>
+<div class="recipe-grid" id="recipe-grid">
+  <article class="recipe-card"><a href="/en/recipes/gado-gado.html" tabindex="-1" aria-hidden="true"><img src="/Images/recepten/gado-gadosaus.webp" alt="" loading="lazy" width="600" height="400" style="object-fit:contain;background:#f3f5f6;display:block"></a><div class="content"><span class="category">Main course</span><h2><a href="/en/recipes/gado-gado.html">Gado-gado with chicken and rice</a></h2><p>Pan-fried chicken, rice and crisp vegetables with peanut sauce and optional crispy onions.</p><a class="read" href="/en/recipes/gado-gado.html">View recipe <span aria-hidden="true">→</span></a></div></article>
+  <article class="recipe-card"><a href="/recepten/bietenstamp.html" hreflang="nl" tabindex="-1" aria-hidden="true"><img src="/Images/recepten/bietenstamp.webp" alt="" loading="lazy" width="600" height="400"></a><div class="content"><span class="category">Main course</span><h2><a href="/recepten/bietenstamp.html" hreflang="nl">Beetroot mash with apple and caramelised onions</a></h2><p>Dutch beetroot mash with oven-roasted beetroot, fresh apple, cinnamon and slow-caramelised onions.</p><a class="read" href="/recepten/bietenstamp.html" hreflang="nl">View recipe (NL) <span aria-hidden="true">→</span></a></div></article>
+<article class="recipe-card"><a href="/recepten/worstenbroodjes.html" hreflang="nl" tabindex="-1" aria-hidden="true"><img src="/Images/recepten/worstenbroodjes.webp" alt="" loading="lazy" width="600" height="400"></a><div class="content"><span class="category">Baking</span><h2><a href="/recepten/worstenbroodjes.html" hreflang="nl">Brabant sausage rolls</a></h2><p>Soft rolls with a seasoned sausage filling. Makes about 30.</p><a class="read" href="/recepten/worstenbroodjes.html" hreflang="nl">View recipe (NL) <span aria-hidden="true">→</span></a></div></article><article class="recipe-card "><a href="/recepten/pompoen-pastinaak.html" hreflang="nl" tabindex="-1" aria-hidden="true"><img src="/Images/recepten/pompoen-pastinaak.webp" alt="" loading="lazy" width="600" height="400"></a><div class="content"><span class="category">Main course</span><h2><a href="/recepten/pompoen-pastinaak.html" hreflang="nl">Pumpkin and parsnips with bacon and feta</a></h2><p>Roasted vegetables with thyme, bacon and feta.</p><a class="read" href="/recepten/pompoen-pastinaak.html" hreflang="nl">View recipe (NL) <span aria-hidden="true">→</span></a></div></article><article class="recipe-card"><a href="/recepten/bonen-met-bonen.html" hreflang="nl" tabindex="-1" aria-hidden="true"><img src="/Images/recepten/bonen-met-bonen.webp" alt="" loading="lazy" width="600" height="400"></a><div class="content"><span class="category">Main course</span><h2><a href="/recepten/bonen-met-bonen.html" hreflang="nl">Beans with more beans</a></h2><p>White beans, green beans and minced meat with ginger and peach.</p><a class="read" href="/recepten/bonen-met-bonen.html" hreflang="nl">View recipe (NL) <span aria-hidden="true">→</span></a></div></article><article class="recipe-card "><a href="/recepten/kruisbessengebakjes.html" hreflang="nl" tabindex="-1" aria-hidden="true"><img src="/Images/recepten/kruisbessengebakje.webp" alt="" loading="lazy" width="600" height="400"></a><div class="content"><span class="category">Baking</span><h2><a href="/recepten/kruisbessengebakjes.html" hreflang="nl">Shortcrust tartlets with cream and gooseberry jam</a></h2><p>Crisp pastry shells filled with pastry cream, gooseberry jam and Italian meringue.</p><a class="read" href="/recepten/kruisbessengebakjes.html" hreflang="nl">View recipe (NL) <span aria-hidden="true">→</span></a></div></article><article class="recipe-card plain-card"><div class="content"><span class="category">Main course</span><h2><a href="/recepten/rode-zuurkool.html" hreflang="nl">Red sauerkraut with sweet potato mash</a></h2><p>Sauerkraut with minced meat, pineapple and raisins, served with sweet potato mash.</p><a class="read" href="/recepten/rode-zuurkool.html" hreflang="nl">View recipe (NL) <span aria-hidden="true">→</span></a></div></article><article class="recipe-card plain-card"><div class="content"><span class="category">Main course</span><h2><a href="/recepten/chili-con-carne.html" hreflang="nl">Chilli con carne with apple and cocoa</a></h2><p>My chilli with kidney beans, vegetables, tart apple and cocoa.</p><a class="read" href="/recepten/chili-con-carne.html" hreflang="nl">View recipe (NL) <span aria-hidden="true">→</span></a></div></article><article class="recipe-card plain-card"><div class="content"><span class="category">Main course</span><h2><a href="/recepten/stoofvlees.html" hreflang="nl">Oven-braised beef with beer and mustard</a></h2><p>Slow-cooked in dark beer with mustard, apple butter and plenty of onion.</p><a class="read" href="/recepten/stoofvlees.html" hreflang="nl">View recipe (NL) <span aria-hidden="true">→</span></a></div></article><article class="recipe-card plain-card"><div class="content"><span class="category">Side dish</span><h2><a href="/recepten/rode-kool.html" hreflang="nl">Red cabbage with apple butter and apple juice</a></h2><p>With spices in a tea bag and apple that still has a little bite.</p><a class="read" href="/recepten/rode-kool.html" hreflang="nl">View recipe (NL) <span aria-hidden="true">→</span></a></div></article><article class="recipe-card plain-card"><div class="content"><span class="category">Main course</span><h2><a href="/recepten/preischotel.html" hreflang="nl">Leek bake with mashed potatoes</a></h2><p>Minced meat, bacon, mushrooms and plenty of leeks under a crisp topping.</p><a class="read" href="/recepten/preischotel.html" hreflang="nl">View recipe (NL) <span aria-hidden="true">→</span></a></div></article><article class="recipe-card plain-card"><div class="content"><span class="category">Main course</span><h2><a href="/recepten/pasta-pesto.html" hreflang="nl">Pasta with homemade pesto</a></h2><p>Fresh basil, Parmesan and pine nuts, with a pesto that keeps a little texture.</p><a class="read" href="/recepten/pasta-pesto.html" hreflang="nl">View recipe (NL) <span aria-hidden="true">→</span></a></div></article><article class="recipe-card"><a href="/recepten/paprikasoep.html" hreflang="nl" tabindex="-1" aria-hidden="true"><img src="/Images/recepten/paprikasoep.webp" alt="" loading="lazy" width="600" height="400"></a><div class="content"><span class="category">Soup</span><h2><a href="/recepten/paprikasoep.html" hreflang="nl">Marcel’s sweet pepper soup</a></h2><p>A smooth soup made with mini sweet peppers and sweet paprika, topped with finely diced pepper.</p><a class="read" href="/recepten/paprikasoep.html" hreflang="nl">View recipe (NL) <span aria-hidden="true">→</span></a></div></article>
+  <article class="recipe-card plain-card">
+    <div class="content">
+      <span class="category">Soup</span>
+      <h2><a href="/recepten/bruine-bonensoep.html" hreflang="nl">Grandma’s brown bean soup</a></h2>
+      <p>Grandma’s recipe with chorizo, tomato purée and carrot. I’d love to know how yours turns out.</p>
+      <a class="read" href="/recepten/bruine-bonensoep.html" hreflang="nl">View recipe (NL) <span aria-hidden="true">→</span></a>
+    </div>
+  </article>
+  <article class="recipe-card plain-card">
+    <div class="content">
+      <span class="category">Soup</span>
+      <h2><a href="/recepten/erwtensoep.html" hreflang="nl">Grandma’s Dutch pea soup</a></h2>
+      <p>The way I make it, with whole green peas, pork ribs and smoked sausage.</p>
+      <a class="read" href="/recepten/erwtensoep.html" hreflang="nl">View recipe (NL) <span aria-hidden="true">→</span></a>
+    </div>
+  </article>
+</div></main><footer>© 2026 Marcel Wijers · eigenwijers.nl</footer><script>const siteHeader=document.querySelector('header');const updateHeaderHeight=()=>document.documentElement.style.setProperty('--header-height',siteHeader.offsetHeight+'px');updateHeaderHeight();window.addEventListener('resize',updateHeaderHeight);if('ResizeObserver' in window)new ResizeObserver(updateHeaderHeight).observe(siteHeader);document.querySelector('.print')?.addEventListener('click',()=>window.print());</script><script>
+  const recipeFilter = document.querySelector('.recipe-filter');
+  const recipeCategory = document.getElementById('recipe-category');
+  const recipeStatus = recipeFilter.querySelector('[role="status"]');
+  const recipes = [...document.querySelectorAll('.recipe-card')].map(card => ({
+    card,
+    category: card.querySelector('.category').textContent.trim()
+  }));
+  const categories = [...new Set(recipes.map(recipe => recipe.category))]
+    .sort((first, second) => first.localeCompare(second, 'en'));
+
+  for (const category of categories) {
+    recipeCategory.add(new Option(category, category));
+  }
+
+  function filterRecipes() {
+    const selectedCategory = recipeCategory.value;
+    let visibleCount = 0;
+    for (const {card, category} of recipes) {
+      const matches = !selectedCategory || selectedCategory === category;
+      card.hidden = !matches;
+      visibleCount += Number(matches);
+    }
+    recipeStatus.textContent = visibleCount === 1 ? '1 recipe' : visibleCount + ' recipes';
+  }
+
+  recipeCategory.addEventListener('change', filterRecipes);
+  window.addEventListener('pageshow', filterRecipes);
+  filterRecipes();
+  recipeFilter.hidden = false;
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0fd0e8e187114d5eb1a1b3217d22b25e"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
+

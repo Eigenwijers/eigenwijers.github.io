@@ -1,0 +1,9 @@
+/* The language switch stays visible when the mobile navigation scrolls. */
+header:has(.language-switch){display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand menu language"}
+header:has(.language-switch) .logo{grid-area:brand}
+header:has(.language-switch) nav{grid-area:menu;min-width:0;justify-self:end}
+.language-switch{grid-area:language;justify-self:end;display:inline-flex;align-items:center;gap:3px;padding:3px;border:1px solid rgba(255,255,255,.32);border-radius:999px;font:700 13px/1.2 Inter,"Segoe UI",sans-serif;white-space:nowrap}
+.language-switch a,.language-switch span{display:inline-flex;min-width:34px;min-height:32px;align-items:center;justify-content:center;padding:0 6px;border-radius:999px;color:#fff;text-decoration:none}
+.language-switch [aria-current],.language-switch a:hover{color:#14211d;background:#a9e8d2}
+.language-switch a:focus-visible{outline:2px solid #d9f99d;outline-offset:3px}
+@media(max-width:850px){header:has(.language-switch){grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand language" "menu menu";row-gap:5px}header:has(.language-switch) nav{justify-self:stretch;width:100%;flex-wrap:nowrap;overflow-x:auto}}
